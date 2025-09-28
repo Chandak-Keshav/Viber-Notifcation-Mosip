@@ -1,0 +1,53 @@
+# === Backend (Spring Boot in backend/) ===
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.properties
+backend/.idea/
+backend/.project
+backend/.classpath
+backend/.settings/
+backend/.springBeans
+backend/HELP.md
+
+# Logs
+backend/*.log
+
+# OS files
+backend/.DS_Store
+backend/Thumbs.db
+
+# === Frontend (React in frontend/) ===
+frontend/node_modules/
+frontend/build/
+frontend/.pnp/
+frontend/.pnp.js
+frontend/.cache/
+frontend/dist/
+
+# Env files
+frontend/.env
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Debug logs
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/package-lock.json
+frontend/yarn.lock
+
+# OS files
+frontend/.DS_Store
+frontend/Thumbs.db
+
+# === Root level ===
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
