@@ -4,7 +4,8 @@ import api from '../services/api';
 const MessageForm = ({ onMessageScheduled, selectedTemplate, processedMessage, setProcessedMessage }) => {
     const [text, setText] = useState('');
     const [deliveryTime, setDeliveryTime] = useState('');
-    const [recipient, setRecipient] = useState('');
+    const [phoneNumber, setPhoneNumber] = useState('');
+    const [telegramUserId, setTelegramUserId] = useState('');
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -24,15 +25,16 @@ const MessageForm = ({ onMessageScheduled, selectedTemplate, processedMessage, s
             return;
         }
 
-        if (!recipient.trim()) {
-            setMessage('❌ Error: Please enter a recipient.');
+        if (!phoneNumber.trim() && !telegramUserId.trim()) {
+            setMessage('❌ Error: Please enter at least a phone number or Telegram user ID.');
             setLoading(false);
             return;
         }
 
         try {
             const messageData = {
-                chatId: recipient,
+                phoneNumber: phoneNumber,
+                telegramUserId: telegramUserId,
                 text: messageText,
                 deliveryTime: scheduledTime.toISOString()
             };
@@ -43,7 +45,8 @@ const MessageForm = ({ onMessageScheduled, selectedTemplate, processedMessage, s
             // Reset form
             setText('');
             setDeliveryTime('');
-            setRecipient('');
+            setPhoneNumber('');
+            setTelegramUserId('');
             setProcessedMessage('');
             setMessage('✅ Message scheduled successfully!');
         } catch (error) {
@@ -65,16 +68,43 @@ const MessageForm = ({ onMessageScheduled, selectedTemplate, processedMessage, s
         <div className="form-container">
             <form onSubmit={handleSubmit}>
                 <div className="form-group">
-                    <label htmlFor="recipient">📱 Recipient (Phone Number)</label>
+                    <label htmlFor="phoneNumber">📱 Phone Number (WhatsApp & Viber)</label>
                     <input
                         type="text"
-                        id="recipient"
+                        id="phoneNumber"
                         className="form-control"
-                        value={recipient}
-                        onChange={(e) => setRecipient(e.target.value)}
+                        value={phoneNumber}
+                        onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="Enter phone number (e.g., 919876543210)"
-                        required
                     />
+                    <small className="form-help">
+                        Used for WhatsApp and Viber messaging
+                    </small>
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="telegramUserId">📱 Telegram User ID</label>
+                    <input
+                        type="text"
+                        id="telegramUserId"
+                        className="form-control"
+                        value={telegramUserId}
+                        onChange={(e) => setTelegramUserId(e.target.value)}
+                        placeholder="Enter Telegram user ID (e.g., 123456789)"
+                    />
+                    <small className="form-help">
+                        Used for Telegram messaging (get this from @userinfobot). 
+                    </small>
+                    <small className="form-help">
+                        Also send "Hi" to this bot to get your user id:{" "}
+                        <a
+                          href="https://t.me/mosip_bot"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          https://t.me/mosip_bot
+                        </a>
+                    </small>
                 </div>
 
                 <div className="form-group">

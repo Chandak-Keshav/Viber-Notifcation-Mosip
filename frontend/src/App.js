@@ -5,6 +5,7 @@ import TemplateSelector from './components/TemplateSelector';
 import MessageForm from './components/MessageForm';
 import MessageList from './components/MessageList';
 import Dashboard from './components/Dashboard';
+import CsvUpload from './components/CsvUpload';
 
 const App = () => {
     const [messages, setMessages] = useState([]);
@@ -77,10 +78,16 @@ const App = () => {
                             📋 Templates
                         </button>
                         <button 
+                            className={`nav-tab ${activeTab === 'csv' ? 'active' : ''}`}
+                            onClick={() => setActiveTab('csv')}
+                        >
+                            📊 CSV Upload
+                        </button>
+                        <button 
                             className={`nav-tab ${activeTab === 'dashboard' ? 'active' : ''}`}
                             onClick={() => setActiveTab('dashboard')}
                         >
-                            📊 Dashboard
+                            📈 Dashboard
                         </button>
                     </nav>
                 </div>
@@ -109,6 +116,16 @@ const App = () => {
                                 onProcessTemplate={handleProcessTemplate}
                                 processedMessage={processedMessage}
                             />
+                        </div>
+                    )}
+                    
+                    {activeTab === 'csv' && (
+                        <div className="csv-section">
+                            <h2>Bulk Message Upload</h2>
+                            <CsvUpload onCsvUploaded={() => {
+                                // Refresh messages or show success
+                                console.log('CSV uploaded successfully');
+                            }} />
                         </div>
                     )}
                     

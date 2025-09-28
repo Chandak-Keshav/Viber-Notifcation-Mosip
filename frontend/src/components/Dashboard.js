@@ -49,13 +49,17 @@ const Dashboard = ({ messages }) => {
                                         📱 {message.chatId}
                                     </div>
                                     <div className="message-time">
-                                        {new Date(message.deliveryTime).toLocaleString()}
+                                        {message.deliveryTime && !isNaN(new Date(message.deliveryTime))
+                                            ? new Date(message.deliveryTime).toLocaleString()
+                                            : "N/A"
+                                        }
                                     </div>
+
                                 </div>
                                 <div className="message-content">
-                                    {message.text.length > 100 
+                                    {message.text?.length > 100 
                                         ? `${message.text.substring(0, 100)}...` 
-                                        : message.text
+                                        : message.text || ""
                                     }
                                 </div>
                                 <div className="message-status">
