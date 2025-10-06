@@ -410,7 +410,7 @@ if (successCount == 3) {
 
 ### Code Standards
 - **Java**: Follow Spring Boot conventions
-- **JavaScript**: Use ES6+ features
+- **JavaScript**: Use  ES6+ features
 - **Documentation**: Update README for new features
 - **Testing**: Maintain test coverage
 
