@@ -2,8 +2,7 @@
 
 A comprehensive message scheduling application that allows users to send messages across **Telegram**, **WhatsApp**, and **Viber** platforms with advanced features like template management, bulk messaging, and real-time scheduling.
 
-![Application Architecture](images/architecture-diagram.png)
-*[Placeholder for architecture diagram - to be added]*
+
 
 ## 🚀 Features
 
@@ -77,7 +76,6 @@ A comprehensive message scheduling application that allows users to send message
 ### 1. Clone the Repository
 ```bash
 git clone <repository-url>
-cd message-scheduler-app
 ```
 
 ### 2. Backend Setup
@@ -247,6 +245,51 @@ Content-Type: application/json
 ![Usage Guide](images/usage-guide.png)
 *[Placeholder for usage guide screenshots - to be added]*
 
+## ❌ Why We Did Not Use Other APIs
+
+During development, we explored multiple APIs for WhatsApp and Viber before finalizing **Green API** and **Infobip API**. Below are the reasons for rejecting other APIs:
+
+### WhatsApp APIs Tried
+- **Wati API**
+  - Required official business registration (GST, utility bills, office proof).
+  - Message templates needed approval (up to 2 days waiting).
+  - Limited flexibility for dynamic messaging.
+  - **Decision**: Not suitable for fast prototyping and developer testing.
+  
+- **Official WhatsApp Business API**
+  - Similar restrictions to Wati (strict verification & template approval).
+  - High maintenance overhead for small-scale projects.
+  - **Decision**: Better suited for enterprise setups, not developers.
+
+- **Green API (Chosen)**
+  - Free developer tier for testing.
+  - Smooth upgrade path to official WhatsApp Business API at minimal cost.
+  - Flexible message formats without heavy restrictions.
+
+### Viber APIs Tried
+- **Official Viber REST API**
+  - $100/month subscription required for chatbot maintenance.
+  - Costly for testing and small-scale use.
+  - **Decision**: Too expensive at the early development stage.
+  
+- **Infobip API (Chosen)**
+  - Free tier available for developers.
+  - Scalable pricing when moving to production.
+  - Well-documented and easier integration.
+
+### Other APIs Explored
+- **Twilio API**
+  - Powerful and multi-channel but had higher per-message costs.
+  - Required credit purchase upfront.
+  - **Decision**: Not cost-efficient compared to Green API + Infobip.
+  
+- **MessageBird**
+  - Good dashboard and integrations but limited free trial.
+  - Pricing less competitive for long-term usage.
+  - **Decision**: Rejected due to higher costs for bulk messaging.
+
+---
+
 ## 🔍 Challenges & Solutions
 
 ### API Integration Challenges
@@ -255,7 +298,7 @@ Content-Type: application/json
 **Challenge**: Rate limiting and message formatting
 **Solution**: Implemented proper error handling and message encoding
 ```java
-// URL encode the message to handle special characters
+
 String encodedMessage = URLEncoder.encode(message, StandardCharsets.UTF_8);
 ```
 
@@ -263,7 +306,7 @@ String encodedMessage = URLEncoder.encode(message, StandardCharsets.UTF_8);
 **Challenge**: Phone number formatting and API authentication
 **Solution**: Automatic phone number formatting with @c.us suffix
 ```java
-// Format phone number with @c.us suffix if not already present
+
 String chatId = recipient;
 if (!chatId.contains("@c.us")) {
     chatId = recipient + "@c.us";
@@ -274,7 +317,6 @@ if (!chatId.contains("@c.us")) {
 **Challenge**: Complex payload structure and authentication
 **Solution**: Structured payload creation with proper headers
 ```java
-// Create Viber API payload
 Map<String, Object> destination = new HashMap<>();
 destination.put("to", recipient);
 ```
@@ -294,7 +336,7 @@ private final PriorityBlockingQueue<MessageRequest> messageQueue =
 **Challenge**: Ensuring messages reach all platforms
 **Solution**: Individual error handling per platform
 ```java
-// Try to send to each platform independently
+
 boolean telegramSuccess = false;
 boolean whatsappSuccess = false;
 boolean viberSuccess = false;
@@ -340,26 +382,7 @@ if (successCount == 3) {
 - **Credential Security**: Environment variable configuration
 - **CORS Configuration**: Restricted cross-origin requests
 
-## 🚀 Deployment
 
-### Docker Deployment
-```dockerfile
-# Backend Dockerfile
-FROM openjdk:21-jre-slim
-COPY target/message-scheduler-app-1.0-SNAPSHOT.jar app.jar
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
-```
-
-### Environment Configuration
-```bash
-# Production environment variables
-export TELEGRAM_BOT_TOKEN=your_token
-export GREEN_API_INSTANCE_ID=your_instance_id
-export GREEN_API_TOKEN=your_token
-export VIBER_API_URL=your_api_url
-export VIBER_API_TOKEN=your_token
-```
 
 ## 📈 Future Enhancements
 
@@ -391,10 +414,6 @@ export VIBER_API_TOKEN=your_token
 - **Documentation**: Update README for new features
 - **Testing**: Maintain test coverage
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ## 🆘 Support
 
 ### Common Issues
@@ -413,13 +432,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Contact
 
 For questions, suggestions, or support, please contact:
-- **Email**: [your-email@example.com]
-- **GitHub**: [your-github-username]
-- **LinkedIn**: [your-linkedin-profile]
+- **Email**: [keshav.chandak@iiitb.ac.in]
+- **GitHub**: [https://github.com/Chandak-Keshav/Viber-Notifcation-Mosip]
+- **Phone**: 9051061872
 
 ---
-
-*Last updated: January 2024*
-
-![Footer](images/footer-banner.png)
-*[Placeholder for footer banner - to be added]*
