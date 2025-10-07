@@ -1,0 +1,16 @@
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/SchedulerApplication.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/model/BulkMessageRequest.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/service/TemplateService.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/model/MessageTemplate.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/model/MessageRequest.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/config/WebConfig.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/config/TelegramConfig.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/service/MessageService.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/service/ViberService.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/model/TemplateRequest.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/service/TelegramService.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/service/CsvService.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/service/WhatsAppService.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/controller/MessageController.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/model/BulkMessage.java
+/home/keshav-chandak/Desktop/telegram/message-scheduler-app/backend/src/main/java/com/example/scheduler/config/WhatsAppConfig.java

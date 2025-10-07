@@ -1,0 +1,37 @@
+{
+  "name": "message-scheduler-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "WATCHPACK_POLLING=true CHOKIDAR_USEPOLLING=true react-scripts start",
+    "start:dev": "WATCHPACK_POLLING=true CHOKIDAR_USEPOLLING=true FAST_REFRESH=false react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "axios": "^0.21.1",
+    "http-proxy-middleware": "^3.0.5",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "react-scripts": "5.0.1"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+com/example/scheduler/controller/MessageController.class
+com/example/scheduler/service/TemplateService.class
+com/example/scheduler/model/TemplateRequest.class
+com/example/scheduler/config/WhatsAppConfig.class
+com/example/scheduler/SchedulerApplication.class
+com/example/scheduler/model/MessageRequest.class
+com/example/scheduler/config/TelegramConfig.class
+com/example/scheduler/service/ViberService.class
+com/example/scheduler/service/TelegramService.class
+com/example/scheduler/model/BulkMessageRequest.class
+com/example/scheduler/service/WhatsAppService.class
+com/example/scheduler/model/BulkMessage.class
+com/example/scheduler/service/CsvService.class
+com/example/scheduler/config/WebConfig.class
+com/example/scheduler/model/MessageTemplate.class
+com/example/scheduler/service/MessageService.class
